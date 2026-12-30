@@ -145,3 +145,4 @@
 | v2.0 | 2026-12-30 | 从 11-28 ~ 12-24 五轮实战固化为唯一规则源；新增绿黄红分级、取消 `.verify` 双份副本、MANIFEST 校验、复发 ≥2 次转持久方案、归档保留期与趋势快照 |
 | v2.1 | 2026-12-30 | Skill 实体迁至 E 盘并建 Junction；VS `Temp\cb4sa2te` 改 Junction 根治复发；同步已落地持久方案表 |
 | v2.2 | 2026-12-30 | 更名 `c-drive-steward` 并建 GitHub 仓库；独占检测由反复启动 `handle64.exe` 改为纯 .NET `FileShare.None` 抽样探测（规避本机连续调用限制、零外部进程） |
+| v2.3 | 2026-12-30 | 公开发布前的隐私脱敏：本机画像 `machine-profile.md` 移出 Git 并改由模板 `machine-profile.example.md` 承载；文中绝对路径统一为占位符；Junction 目标红档改为 `-RedExtraPrefixes` 运行时传入；`privacy_check.py` 增加本机指纹检测并接入 CI；重写 Git 历史以移除含个人信息邮箱的旧提交 |
