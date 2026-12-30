@@ -1,0 +1,26 @@
+# Local state / reports / archives (never commit personal data)
+reports/
+*.local.json
+*.local.md
+*_report.txt
+*.log
+.verify/
+TempArchive/
+approved-items.json
+
+# Machine-specific profile: local only, NEVER publish
+references/machine-profile.md
+local-overrides.json
+
+# Editor & OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+__pycache__/
+*.pyc
+
+# Packaging artifacts
+dist/
+*.zip

@@ -1,0 +1,39 @@
+name: Validate Skill
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  structure-and-safety:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate SKILL.md, rules, JSON and safety red lines
+        run: python scripts/validate_skill.py
+      - name: Block machine-specific identifiers before publishing
+        run: python scripts/privacy_check.py
+
+  powershell-syntax:
+    runs-on: ubuntu-latest
+    container: mcr.microsoft.com/powershell:7.4-ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Parse PowerShell scripts without executing them
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          foreach ($f in Get-ChildItem -Path scripts -Filter *.ps1) {
+            $tokens = $null
+            $errors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile($f.FullName, [ref]$tokens, [ref]$errors) | Out-Null
+            if ($errors.Count -gt 0) {
+              $errors | ForEach-Object { Write-Error $_.Message }
+              exit 1
+            }
+            Write-Output ("Syntax OK: " + $f.Name)
+          }

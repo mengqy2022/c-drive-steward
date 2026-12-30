@@ -1,0 +1,74 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "C Drive Cleanup Archive Manifest",
+  "description": "Schema for MANIFEST.json written into every archive directory produced by this skill.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "batch",
+    "item",
+    "source",
+    "archive",
+    "files",
+    "bytes",
+    "hash_policy",
+    "verified",
+    "archived_at",
+    "rollback"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "batch": {
+      "type": "string",
+      "pattern": "^[0-9]{8}$",
+      "description": "Archive batch date, YYYYMMDD."
+    },
+    "item": {
+      "type": "string",
+      "description": "Short identifier for the archived item, e.g. Temp_VS_InstallerCache."
+    },
+    "source": {
+      "type": "string",
+      "description": "Original absolute path on C drive; used by rollback."
+    },
+    "archive": {
+      "type": "string",
+      "description": "Absolute path of the copied archive directory on E drive."
+    },
+    "files": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Total file count verified equal between source and archive."
+    },
+    "bytes": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Total byte count verified equal between source and archive."
+    },
+    "hash_policy": {
+      "type": "string",
+      "description": "Hash coverage, e.g. all files count+bytes; >=50MB full SHA256; small files 5% stratified."
+    },
+    "hashes": {
+      "type": "object",
+      "additionalProperties": { "type": "string" },
+      "description": "Relative path to SHA256 mapping for hashed files."
+    },
+    "verified": {
+      "type": "boolean",
+      "description": "True only when all counts, bytes, and hashes match; source removal is forbidden when false."
+    },
+    "archived_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 timestamp of archive creation."
+    },
+    "rollback": {
+      "type": "string",
+      "description": "Exact copyable PowerShell command to restore the item."
+    }
+  }
+}
